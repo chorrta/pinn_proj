@@ -1,0 +1,16 @@
+main.run.xml
+main.bcf
+main.fdb_latexmk
+main.aux
+main.fls
+main.log
+main.synctex.gz
+main.pdf
+main.out
+.venv/lib/python3.10/site-packages/jupyterlab/tests/mock_packages/test-hyphens/pyproject.toml
+.venv/lib/python3.10/site-packages/jupyterlab/tests/mock_packages/test-hyphens-underscore/pyproject.toml
+.venv/lib/python3.10/site-packages/jupyterlab/tests/mock_packages/test_no_hyphens/pyproject.toml
+.venv/lib/python3.10/site-packages/pandas/pyproject.toml
+pyproject.toml
+.venv
+uv.lock
