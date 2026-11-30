@@ -10,7 +10,7 @@ We evaluate $L_{\text{data}}$ at all points we want to have outputs, $L_{\text{I
 \begin{equation}
     \begin{aligned}
         \frac {\partial  L}{\partial a} =& - 2\sum_j\tilde y_j\frac{\partial  y_j}{\partial a} + \sum_j y_j\frac{\partial  y_j}{\partial a} \\
-        &+\lambda_{\text{IC}} \left(-\frac{\partial  y(0)}{\partial a} +\frac {y(0)}2 \frac{\partial  y(0)}{\partial a} + \frac {y'(0)}2 \frac{\partial  y'(0)}{\partial a}\right) \\
+        &+\lambda_{\text{IC}} \left(-\frac{\partial  y(0)}{\partial a} + {y(0)} \frac{\partial  y(0)}{\partial a} +  y'(0) \frac{\partial  y'(0)}{\partial a}\right) \\
         &+\lambda_{\text{phys}}\sum_c\left(y''(x_c)+\frac\mu m y'(x_c) + \frac km y(x_c)  \right)
         \\&\cdot\left(\frac{\partial  y''(x_c)}{\partial a} +\frac\mu m \frac{\partial  y'(x_c)}{\partial a}  + \frac km \frac{\partial  y(x_c)}{\partial a}   \right)
     \end{aligned}
