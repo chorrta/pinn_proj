@@ -1,0 +1,25 @@
+\subsection{Fitting a small FFNN}
+
+To fit a simple feed-forward neural network, we used the
+\emph{Python} package \emph{torch}. Our implementation trained the
+network that had 10 nodes in the hidden layer for 200 epochs using
+the L-BFGS optimizer with learning\_rate=0.005. For the loss
+function, we used mean squared error loss. Our training loss for the
+final epoch was just under $5 \cdot 10^{-6}$, so the model was able
+to fit the training data pretty much perfectly. However, when
+inferring the model in the interval $(0, 1)$, we noticed that the
+model performs very poorly out of training distribution - it does not
+capture the oscillating nature of our data. The test loss was 4.23,
+millions of times worse than the training loss. The model either
+needs to be adapted to learn the patterns of the data via
+regularization, or provided training labels in $(0, 1)$ to generalize
+well in that interval.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/train_loss_small_net.png}
+    \caption{The figure on the left shows the training loss. the
+        figure on the right overlays the predicted data over true data
+    when testing the model.}
+    \label{fig:small_net_training}
+\end{figure}

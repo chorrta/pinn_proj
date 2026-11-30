@@ -1,0 +1,11 @@
+\subsection{Verifying analytical gradients}
+
+To verify our gradients, we used the \emph{torch} function \emph{isclose} along with the function \emph{all} to convert the result of \emph{isclose} to a single boolean. \emph{isclose} measures if each element of \emph{input} is close to the corresponding element of \emph{output}, and "close" is defined as follows:
+\begin{equation}
+    \begin{aligned}
+        |input_{i} - other_{i}| \leq rtol \cdot |other_{i}| + atol,
+    \end{aligned}
+    \label{eq:isclose}
+\end{equation}
+
+where \emph{input} and \emph{other} are finite, \emph{rtol} is relative tolerance, \emph{atol} is absolute tolerance. For the latter two parameters, the default \emph{torch} values of 0.00001 and 0.00000001 were used respectively. We verified that the gradients of all parameters were close as defined in \cref{eq:isclose} for the first few training epochs.

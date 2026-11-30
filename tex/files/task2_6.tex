@@ -1,0 +1,4 @@
+\subsection{Training with \emph{autograd}}
+
+We approached this tasks very similarly to task 2.4 (using \emph{isclose} defined in \cref{eq:isclose}), however, this time instead of comparing the finite differences approximation to manual gradient derivations, we compared them to the \emph{torch.autograd} calculation.
+Once again, for \emph{rtol} and \emph{atol}, the default \emph{torch} values of 0.00001 and 0.00000001 were used respectively. We verified that the gradients of all parameters were close as defined in \cref{eq:isclose} for the first few training epochs.
