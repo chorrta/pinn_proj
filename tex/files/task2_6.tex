@@ -1,6 +1,36 @@
 \subsection{Training with \emph{autograd}}
 
-We approached this tasks very similarly to task 2.4 (using \emph{isclose} defined in \cref{eq:isclose}), however, this time instead of comparing the finite differences approximation to manual gradient derivations, we compared them to the \emph{torch.autograd} calculation.
-Once again, for \emph{rtol} and \emph{atol}, the default \emph{torch} values of 0.00001 and 0.00000001 were used respectively. We verified that the gradients of all parameters were close as defined in \cref{eq:isclose} for the first few training epochs.
+As mentioned in \cref{sec:t2.4} we have already verified that our
+gradients analytical gradients are very close (within a tolerance of
+$10^{-6}$) to our autograd ones. \\
+So, when we compared the methods we did not notice any major
+differences between the methods except, that autograd was a lot less
+computationally demanding. \\
 
-Although we did not notice any major differences in the modeled function between this and using manually derived gradients, using \emph{torch.autograd} trained the model much faster, despite all manually computed gradients being written in \emph{torch} functions.
+Still, hand deriving the gradients let us see how each term of the
+physics is related to each term in our model. We can also check for
+cases where our gradients explode.
+Looking at the structure of gradients we see that the residual
+minimization part has a much simpler structure than the
+physics loss part.
+Which gives the insight that the physics regularization, provides a
+lot of useful information for training the model. \\
+In practice, as model size grows, the complexity of derivation and
+size of gradients become impractical to derive and hard to understand.
+
+% We approached this tasks very similarly to task 2.4 (using
+% \emph{isclose} defined in \cref{eq:isclose}), however, this time
+% instead of comparing the finite differences approximation to manual
+% gradient derivations, we compared them to the \emph{torch.autograd}
+% calculation.\\
+%
+% Once again, for \emph{rtol} and \emph{atol}, the default \emph{torch}
+% values of 0.00001 and 0.00000001 were used respectively. We verified
+% that the gradients of all parameters were close as defined in
+% \cref{eq:isclose} for the first few training epochs.\\
+%
+% Although we did not notice any major differences in the modeled
+% function between this and using manually derived gradients, using
+% \emph{torch.autograd} trained the model much faster, despite all
+% manually computed gradients being written in \emph{torch} functions.
+

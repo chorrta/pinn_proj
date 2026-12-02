@@ -1,3 +1,11 @@
 \subsection{Training with manually derived gradients}
 
-We implemented the gradients we computed and described in section 2.3 and trained our model. While training, we noticed that the choice of value for $\lambda_{phys}$ had a profound effect on the modeled function. Because we modified our code such that we could see the real vs predicted function in real time, we noticed that with higher $\lambda_{phys}$ values the modeled function would collapse, approaching a $y=0$ straight line. After some experimentation, we settled on 0.0001 as a suitable value for $\lambda_{phys}$.
+We implemented the gradients we computed and described in \cref{sec:t2.3}
+and trained our model. While training, we noticed that the choice of
+value for $\lambda_{phys}$ had a profound effect on the modeled
+function. Because we modified our code such that we could see the
+real vs predicted function in real time, we noticed that with higher
+$\lambda_{phys}$ values the modeled function would collapse,
+approaching a $y=0$ straight line. After some experimentation, we
+settled on $10^{-4}$ as a suitable value for $\lambda_{phys}$.
+
