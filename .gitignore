@@ -11,6 +11,7 @@ wheels/
 
 # Large reference PDFs (kept locally only)
 docs/textbookonpinn1.pdf
+
 tex/main.blg
 tex/main.bbl
 .idea
