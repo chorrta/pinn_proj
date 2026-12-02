@@ -1,9 +1,18 @@
-In this section we will be working with a damped harmonic oscillator.
+In this section, we will be working with a damped harmonic oscillator.
+\begin{gather}
+    \frac{\partial^{2} x}{\partial t^{2}} +
+    \frac{\mu}{m}\frac{\partial x}{\partial t} + \frac{k}{m} = 0
+    \label{eq:2_harmonic}
+\end{gather}
+With parameters $m=1,\, \mu=5,\,k=500$.
 
 \subsection{Generating data for the damped harmonic oscillator}
-We implemented the equations described in the task PDF in \emph{Python} to get
-a function that takes $t$ as input and provides the closed-form
-solution at time moment $t$. We generated data for 10 points in the
+We implemented the given closed form solution (\cref{sec:2_1closedform}) to
+\cref{eq:2_harmonic} as a
+\emph{Python}
+function, which takes time $t$ as input and returns the
+$x(t)$.
+Using it we generated data using 10 data points from the
 interval $(0, 0.5)$, which can be seen in \cref{fig:generated_data}.
 
 \begin{figure}

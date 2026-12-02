@@ -1,7 +1,8 @@
 % Based on template for ICASSP-2010 paper; to be used with:
 %          02456.sty  - 02456 LaTeX style file adapted from ICASSP
 \documentclass{article}
-\usepackage{amsmath,graphicx,02456}
+\usepackage{amsmath}
+\usepackage{02456}
 
 % Our own Packages
 % -Math
@@ -16,7 +17,6 @@
 % ---
 \usepackage{graphicx}
 \usepackage{subcaption}
-\usepackage{subfigure}
 
 \toappear{02456 Deep Learning, DTU Compute, Fall 2026}
 
@@ -55,24 +55,18 @@
 
 \section{Task 3: Heat equation}
 \label{sec:task3}
-\input{tex/files/task3_1}
-\input{tex/files/task3_2}
-\input{tex/files/task3_3}
-\input{tex/files/Task3_4}
+\input{files/task3_1}
+\input{files/task3_2}
+\input{files/task3_3}
+\input{files/Task3_4}
 
-\bibliographystyle{IEEEbib}
-\bibliography{template}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
 
 \newpage
 \appendix
 
-\section{Appendix}
-
-Appendices are optional and must appear after the references. Their
-total length may not exceed 10 pages. Every figure, table and section
-in the appendices must be referenced directly from the main text.
-
 \input{files/Appendix_2_3}
-\input{tex/files/Appendix_3_4}
+\input{files/Appendix_3_4}
 
 \end{document}

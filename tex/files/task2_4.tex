@@ -1,11 +1,29 @@
 \subsection{Verifying analytical gradients}
 
-To verify our gradients, we used the \emph{torch} function \emph{isclose} along with the function \emph{all} to convert the result of \emph{isclose} to a single boolean. \emph{isclose} measures if each element of \emph{input} is close to the corresponding element of \emph{output}, and "close" is defined as follows:
+To verify the analytical gradients we implemented an fdm scheme and
+pytorch autograd. \\
+Comparing floats is dangerous, as due to rounding errors the same
+result might not be equal.
+To combat this we used the \emph{torch} function
+\emph{isclose} along with the function \emph{all} to convert the
+result of \emph{isclose} to a single boolean. Pytorch \emph{isclose}
+is derived from numpy and it measures
+if each element of \emph{input} is within a tolerence to the
+corresponding element
+of \emph{output}:
 \begin{equation}
     \begin{aligned}
-        |input_{i} - other_{i}| \leq rtol \cdot |other_{i}| + atol,
+        |\text{input}_{i} - \text{other}_{i}| \leq \text{rtol} \cdot
+        |\text{other}_{i}| + \text{atol},
     \end{aligned}
     \label{eq:isclose}
 \end{equation}
 
-where \emph{input} and \emph{other} are finite, \emph{rtol} is relative tolerance, \emph{atol} is absolute tolerance. For the latter two parameters, the default \emph{torch} values of 0.00001 and 0.00000001 were used respectively. We verified that the gradients of all parameters were close as defined in \cref{eq:isclose} for the first few training epochs.
+where \emph{input} and \emph{other} are finite, \emph{rtol} is
+relative tolerance, \emph{atol} is absolute tolerance. For the latter
+two parameters, the default \emph{torch} values of $10^{-5}$ and
+$10^{-10}$  were used respectively. \\
+Using the three methods we verified that the gradients were within
+tolerence of each other for the
+first 100 training epochs.
+
