@@ -1,0 +1,30 @@
+\subsection{Hard enforcement of IC}
+
+We can add a hard enforcement term for the initial condition by introducing:
+\begin{gather}
+    \tilde{x}_{0}(t) = 1 + t^{2}\cdot x_{0}(t)
+    \label{eq:hardenf}
+\end{gather}
+\cref{eq:hardenf} satisfies the initial conditions as:
+\begin{gather}
+    \tilde{x}(0)= 1 + \cancelto{0}{t^{2}} \cdot x(0) = 1 \\
+    \frac{d \tilde{x}}{d t}(0) = 2 \cdot 0 \cdot x(t) +
+    0^{2}\cdot \frac{d x}{d t}(0) = 0
+\end{gather}
+The reason the $t^{2}$ is required instead of just $t$, is because
+the derivative of $tx(0) = \frac{d x}{d t}(0) + 0$ does not satisfy
+the second initial condition. \\
+
+We tried training a model with hard enforced initial conditions.
+Comparing it to our previous results, the solution satisfies the
+initial conditions better, the loss is smoother than before
+during ADAM. The test loss was greater after ADAM for hard
+enforcement, but was slightly better after L-LBFGS. The difference is
+minimal especially when considering that hard enforcement will always
+have 0 loss for IC. \\
+In conclusion, hard enforcement is preferable over soft when the loss
+function benefits from the stability of not having to account for
+initial conditions or when we do not want to guess initial conditions.
+Soft enforcement is great when the problem does not have to exactly
+fit the initial conditions e.g. when the IC are a measurement, or
+when we want faster per iteration computation times.
