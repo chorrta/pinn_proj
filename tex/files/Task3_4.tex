@@ -1,0 +1,4 @@
+\subsection{Feasibility and future improvements}
+Further investigation showed that our model is overfitting to the data we have, as can be concluded from \cref{fig:task3_train_test_error,fig:app3_4_adam_loss,fig:app3_4_lbfgs_loss} - fit is almost perfect to the training data, with test loss staying constant and error on the test set being visibly lower than outside of it. This could potentially be fixed with a more complex model, more collocation point and regression schemes (e.g. dropout) together with a validation set for a better stopping criterion. 
+
+With this in mind, PINNs appear to be a very simple, yet powerful tool for numerical solutions of differential equations, especially for bounded domains where interpolation would be nearly perfect (e.g. boundary value problems, initial value problems in a known time frame), like in \cref{fig:3_4_error_dense}. 

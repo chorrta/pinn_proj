@@ -1,0 +1,31 @@
+\subsection{Training}
+Our model is a simple FFNN with 2 hidden layers, with 50 nodes each. 
+\begin{figure}[h]
+  \centering
+  \begin{subfigure}{0.75\linewidth}
+    \includegraphics[width=\linewidth]{tex/images/3_2_adam_loss.pdf}
+    \label{subfig:task3_adam_error_history}
+  \end{subfigure}
+  \begin{subfigure}{0.75\linewidth}
+    \includegraphics[width=\linewidth]{tex/images/3_2_LBFGS_loss.pdf}
+    \label{subfig:task3_lbfgs_error_history}
+  \end{subfigure}
+  \caption{In the top picture we have shown the loss as in \cref{eq:task3_loss}} while using Adam optimizer, for 800 epochs. In the bottom picture we have shown the loss while using LBFGS optimizer, for the next 100 epochs.
+  \label{fig:advection_new_errors}
+\end{figure}
+
+After training with Adam for 800 epochs our SSE loss was on the order of $300$, and with LBFGS running for the 100 epochs, we reduced the loss to $~0.17$. In \cref{fig:task3_trajectories_combined} we can see how well our model fits the data (within the training dataset). In order to quantify it, we look at \cref{fig:task3_train_test_error}, which shows that the $L_1$ error stays lower than $10^{-3}$ on the training set, and rapidly increases outside of it. 
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.99\linewidth]{tex/images/3_2_trajectories_found.pdf}
+    \caption{Computed trajectories (dotted), plotted on top of the analytical trajectories shown in \cref{fig:trajectory_3_1}}
+    \label{fig:task3_trajectories_combined}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.99\linewidth]{tex/images/3_2_train_test_error.pdf}
+    \caption{Maximum of $L_2$ error of our model, computed for each timestep, for $t\in[0,5]$.}
+    \label{fig:task3_train_test_error}
+\end{figure}

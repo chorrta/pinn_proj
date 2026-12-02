@@ -1,0 +1,11 @@
+\subsection{Loss}
+We have decided to only use boundaries, initial conditions and the physics for calculation of the loss - such that we could use this method in cases where we don't have any data. We have defined it as sum of squared errors (SSE):
+\begin{equation}
+    \begin{aligned}\label{eq:task3_loss}
+        &L = \lambda_{phys}L_{phys} + \lambda_{IC}L_{IC}+ \lambda_{BC}L_{BC} \\
+        &L_{phys} = \sum_{i, j} \left(\frac {\partial}{\partial t} u(x_i, t_j) - \alpha \frac {\partial^2}{\partial t^2} u(x_i, t_j) \right)^2 \\
+        &L_{BC} = \sum_j \left(u(0, t_j)^2 + u(1, t_j)^2 \right) \\
+        &L_{IC} = \sum_i \left( u(x_i, 0) - \sin \left(\frac{\pi x_i} L\right)\right)^2
+    \end{aligned}
+\end{equation}
+Where $i$ are the indices of $x$ points, and $j$ are the indices of $t$ points with $\lambda_{phys}=1, \lambda_{IC}=20, \lambda_{BC} = 50$.

@@ -1,0 +1,16 @@
+In this task we are working with the heat equation:
+\begin{equation}\label{eq:heat_eq}
+   \frac {\partial u}{\partial t} = \alpha \frac {\partial^2 u}{\partial t^2},  \qquad \alpha = 0.1
+\end{equation}
+We want to train the network on $(x,t)$ grid, with $x \in [0, 1], t \in [0,1]$ with 101 grid points for each variable.
+\subsection{ODE visualization}
+For this problem, we know the solution, for $u(x,0) = \sin(\frac{\pi x}L)$, is:
+\begin{align}\label{eq:task3_closed_form}
+    u_{true}(x,t) = \sin\left(\frac{\pi x}L\right)\exp\left(-\alpha\left(\frac{\pi}{L}\right)^2t \right)
+\end{align}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{tex/images/3_1_trajectories.pdf}
+    \caption{Trajectories of closed form solution \cref{eq:task3_closed_form} of the heat equation \cref{eq:heat_eq}}
+    \label{fig:trajectory_3_1}
+\end{figure}
